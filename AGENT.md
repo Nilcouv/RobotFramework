@@ -111,7 +111,7 @@ For **long sessions or cross-device resume**, use the `start-session` skill — 
 - **Be specific**: cite paths, RF keywords, exact error messages.
 - **Never include credentials**: no passwords, tokens, API keys, or real identifiers in code, commits, or responses. Use RF variables or placeholders (`${USERNAME}`, `example.com`).
 - **User-facing chat**: French by default (user preference). **Code, comments, and AGENT.md**: English.
-- **Do not commit** unless the user explicitly asks.
+- **Do not commit** unless the user explicitly asks. When the user asks to commit, load the `commit` skill and follow Conventional Commits.
 - **Ask for validation** before deleting any file.
 - **No time estimates**: unless the user asks.
 
@@ -185,15 +185,23 @@ Delegate via the **Task** tool when the job warrants it:
 
 ---
 
-## Relevant Cursor skills
+## Cursor skills index
 
-Load the skill **before** acting when the topic matches:
+Load the matching skill **before** acting. Project skills live in this repo; personal skills are in the user Cursor environment.
+
+### Project skills
+
+| Skill | Location | When to use |
+|-------|----------|-------------|
+| `commit` | `.cursor/skills/commit/SKILL.md` | Draft or write git commit messages; follow Conventional Commits (`type(scope): description`) |
+| `start-session` | `.cursor/skills/start-session/SKILL.md` | Start, update, or resume YAML manifests in `sessions/manifests/YYMMDD-{slug}.yaml` |
+
+### Personal skills
 
 | Skill | When to use |
 |-------|-------------|
 | `create-rule` | Add persistent rules in `.cursor/rules/` |
 | `create-skill` | Create a dedicated agent skill (e.g. advanced RF conventions) |
-| `start-session` | Start, update, or resume YAML manifests in `sessions/manifests/YYMMDD-{slug}.yaml` |
 | `managing-python-dependencies` | Change `requirements.txt` or install packages |
 | `review-bugbot` | Run Bugbot review on local changes |
 | `review-security` | Run security review on local changes |
