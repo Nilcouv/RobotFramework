@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossaire SWIFT — MT / MX</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4f;
+      --text: #e6edf3;
+      --muted: #8b9cb3;
+      --accent: #58a6ff;
+      --tag-bg: #21262d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 { margin: 0 0 .25rem; font-size: 1.35rem; }
+    .subtitle { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+    }
+    #search {
+      flex: 1;
+      min-width: 200px;
+      padding: .55rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    #search:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .tag-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag-btn {
+      padding: .3rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .8rem;
+    }
+    .tag-btn:hover, .tag-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    main { padding: 1rem 1.5rem 2rem; max-width: 900px; margin: 0 auto; }
+    .stats { color: var(--muted); font-size: .85rem; margin-bottom: 1rem; }
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin-bottom: .75rem;
+    }
+    .term-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .5rem;
+      margin-bottom: .4rem;
+    }
+    .term-title { font-size: 1.1rem; font-weight: 600; color: var(--accent); }
+    .term-full { color: var(--muted); font-size: .9rem; font-style: italic; }
+    .definition { margin: 0 0 .5rem; }
+    .meta { font-size: .8rem; color: var(--muted); }
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .meta a:hover { text-decoration: underline; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+    .chip {
+      font-size: .7rem;
+      padding: .15rem .45rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .error, .loading {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .error { color: #f85149; }
+    .error code { display: block; margin-top: 1rem; text-align: left; background: var(--surface); padding: 1rem; border-radius: 6px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="page-title">Glossaire SWIFT</h1>
+    <p class="subtitle" id="page-desc">Chargement depuis <code>glossaire.yaml</code>…</p>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Rechercher un terme, acronyme, tag…" autocomplete="off">
+      <div class="tag-filters" id="tag-filters"></div>
+    </div>
+  </header>
+  <main>
+    <p class="stats" id="stats"></p>
+    <div id="content"><p class="loading">Chargement du glossaire…</p></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script>
+    const YAML_FILE = "glossaire.yaml";
+    let allTerms = [];
+    let activeTag = null;
+    const termById = new Map();
+
+    async function loadGlossary() {
+      const content = document.getElementById("content");
+      try {
+        const res = await fetch(YAML_FILE, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — impossible de lire ${YAML_FILE}`);
+        const data = jsyaml.load(await res.text());
+        document.getElementById("page-title").textContent = data.meta?.title || "Glossaire";
+        document.getElementById("page-desc").textContent = data.meta?.description || "";
+        allTerms = (data.terms || []).slice().sort((a, b) =>
+          a.term.localeCompare(b.term, "fr", { sensitivity: "base" })
+        );
+        allTerms.forEach(t => termById.set(t.id, t));
+        buildTagFilters(allTerms);
+        render();
+      } catch (err) {
+        const isFileProtocol = location.protocol === "file:";
+        content.innerHTML = `
+          <div class="error">
+            <p><strong>Impossible de charger le YAML.</strong></p>
+            <p>${err.message}</p>
+            ${isFileProtocol ? `
+              <p>Les navigateurs bloquent le chargement de fichiers locaux via <code>file://</code>.</p>
+              <code>cd Doc/glossaire
+python -m http.server 8080
+# puis ouvrir http://localhost:8080/glossaire.html</code>
+            ` : ""}
+          </div>`;
+      }
+    }
+
+    function buildTagFilters(terms) {
+      const tags = new Set();
+      terms.forEach(t => (t.tags || []).forEach(tag => tags.add(tag)));
+      const container = document.getElementById("tag-filters");
+      container.innerHTML = "";
+      [...tags].sort().forEach(tag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-btn";
+        btn.textContent = tag;
+        btn.dataset.tag = tag;
+        btn.addEventListener("click", () => {
+          activeTag = activeTag === tag ? null : tag;
+          container.querySelectorAll(".tag-btn").forEach(b =>
+            b.classList.toggle("active", b.dataset.tag === activeTag)
+          );
+          render();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function filterTerms() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      return allTerms.filter(t => {
+        if (activeTag && !(t.tags || []).includes(activeTag)) return false;
+        if (!q) return true;
+        const hay = [
+          t.term, t.full_name, t.definition, t.id,
+          ...(t.tags || []), ...(t.see_also || [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderSeeAlso(ids) {
+      if (!ids?.length) return "";
+      const links = ids.map(id => {
+        const ref = termById.get(id);
+        const label = ref ? ref.term : id;
+        return `<a data-goto="${id}">${label}</a>`;
+      }).join(", ");
+      return `<div class="meta">Voir aussi : ${links}</div>`;
+    }
+
+    function render() {
+      const filtered = filterTerms();
+      document.getElementById("stats").textContent =
+        `${filtered.length} / ${allTerms.length} entrée(s)`;
+      const content = document.getElementById("content");
+      if (!filtered.length) {
+        content.innerHTML = '<p class="loading">Aucun résultat.</p>';
+        return;
+      }
+      content.innerHTML = filtered.map(t => `
+        <article class="term-card" id="term-${t.id}">
+          <div class="term-header">
+            <span class="term-title">${escapeHtml(t.term)}</span>
+            ${t.full_name ? `<span class="term-full">${escapeHtml(t.full_name)}</span>` : ""}
+          </div>
+          <p class="definition">${escapeHtml(t.definition)}</p>
+          ${renderSeeAlso(t.see_also)}
+          ${(t.tags || []).length ? `
+            <div class="card-tags">${t.tags.map(tag =>
+              `<span class="chip">${escapeHtml(tag)}</span>`
+            ).join("")}</div>` : ""}
+        </article>
+      `).join("");
+
+      content.querySelectorAll("[data-goto]").forEach(a => {
+        a.addEventListener("click", e => {
+          e.preventDefault();
+          const id = a.dataset.goto;
+          document.getElementById("search").value = termById.get(id)?.term || id;
+          activeTag = null;
+          document.querySelectorAll(".tag-btn").forEach(b => b.classList.remove("active"));
+          render();
+          const el = document.getElementById(`term-${id}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("search").addEventListener("input", render);
+    loadGlossary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+# Glossaire — messagerie SWIFT (MT / MX)
+# Source unique : éditer ce fichier ; tri alphabétique par champ `term`.
+# Docs liées : ../swift/ISO15022 - MT format.md, ../swift/ISO20022 - MX format.md
+
+meta:
+  title: Glossaire messagerie SWIFT
+  description: Acronymes et jargon technique MT (ISO 15022) et MX (ISO 20022)
+  related_docs:
+    - ../swift/ISO15022 - MT format.md
+    - ../swift/ISO20022 - MX format.md
+
+terms:
+  - id: ack_nak
+    term: ACK / NAK
+    full_name: Acknowledgement / Negative Acknowledgement
+    definition: Messages système (MT0xx) confirmant ou refusant la réception d'un message sur le réseau.
+    tags: [mt, réseau, système]
+
+  - id: acmt
+    term: acmt
+    full_name: Account Management
+    definition: Famille de messages ISO 20022 pour la gestion de comptes (ouverture, modification, clôture).
+    tags: [mx, iso_20022]
+
+  - id: alliance_access
+    term: Alliance Access
+    definition: Interface logicielle SWIFT de connectivité directe au réseau (production ou Integration Testbed).
+    tags: [swift, connectivité]
+
+  - id: apphdr
+    term: AppHdr
+    full_name: Application Header
+    definition: Élément XML du Business Application Header (head.001) — métadonnées d'un message MX (émetteur, destinataire, type, date).
+    see_also: [bah, head]
+    tags: [mx, xml]
+
+  - id: bah
+    term: BAH
+    full_name: Business Application Header
+    definition: En-tête ISO 20022 standard (head.001.001.0x) joint à tout message MX pour identifier l'émetteur, le destinataire et le type de message.
+    see_also: [apphdr, head]
+    tags: [mx, iso_20022]
+
+  - id: ben
+    term: BEN
+    full_name: Beneficiary
+    definition: "Code frais MT :71A: — les frais sont intégralement à la charge du bénéficiaire."
+    see_also: [sha, our]
+    tags: [mt, frais]
+
+  - id: bic
+    term: BIC
+    full_name: Bank Identifier Code
+    definition: Code d'identification d'une institution financière (8 ou 11 caractères, norme ISO 9362). Ex. BANKBEBB.
+    tags: [identification, réseau]
+
+  - id: bizmsgenvlp
+    term: BizMsgEnvlp
+    full_name: Business Message Envelope
+    definition: Enveloppe XML (nvlp.001) contenant AppHdr et Document lorsqu'ils sont au même niveau hiérarchique.
+    see_also: [apphdr, document]
+    tags: [mx, xml]
+
+  - id: blocs_mt
+    term: Bloc 1 à 5
+    definition: Structure d'un message MT — Basic Header, Application Header, User Header (opt.), Text Block, Trailer.
+    see_also: [mt]
+    tags: [mt, structure]
+
+  - id: camt
+    term: camt
+    full_name: Cash Management
+    definition: "Famille MX pour la gestion de trésorerie : relevés (camt.053), avis débit/crédit (camt.054), investigations (camt.029), annulations (camt.056)."
+    tags: [mx, iso_20022]
+
+  - id: cbpr_plus
+    term: CBPR+
+    full_name: Cross-Border Payments and Reporting Plus
+    definition: Usage Guidelines SWIFT définissant l'usage des messages ISO 20022 pour les paiements transfrontaliers et le reporting.
+    see_also: [ug, mystandards]
+    tags: [swift, iso_20022]
+
+  - id: chk
+    term: CHK
+    full_name: Checksum
+    definition: Somme de contrôle dans le bloc 5 d'un MT, pour vérifier l'intégrité du message.
+    see_also: [mac]
+    tags: [mt, sécurité]
+
+  - id: cred
+    term: CRED
+    definition: "Code opération bancaire MT :23B: — opération de crédit (virement entrant)."
+    tags: [mt]
+
+  - id: crlf
+    term: CRLF
+    full_name: Carriage Return + Line Feed
+    definition: Séparateur de champs obligatoire dans le bloc 4 MT (\r\n).
+    tags: [mt, syntaxe]
+
+  - id: datapdu
+    term: DataPDU
+    definition: Enveloppe SWIFTNet transportant un message MX (header réseau + payload XML).
+    see_also: [swiftnet, interact]
+    tags: [swift, mx]
+
+  - id: document
+    term: Document
+    definition: "Élément XML racine du payload métier MX (ex. pacs:Document), distinct de l'AppHdr."
+    see_also: [apphdr]
+    tags: [mx, xml]
+
+  - id: fi
+    term: FI
+    full_name: Financial Institution
+    definition: Institution financière (banque, établissement de paiement).
+    tags: [métier]
+
+  - id: fileact
+    term: FileAct
+    definition: Service SWIFTNet de transfert de fichiers (batch), utilisé pour les gros volumes MX.
+    see_also: [swiftnet, interact]
+    tags: [swift, transport]
+
+  - id: fin
+    term: FIN
+    full_name: Financial Information
+    definition: Service historique SWIFT de messagerie financière texte (MT). Application ID F dans le bloc 1.
+    see_also: [mt, swiftnet]
+    tags: [swift, mt]
+
+  - id: gpa
+    term: GPA
+    full_name: General Purpose Application
+    definition: Application SWIFT générique (administration, login). Application ID A ou L dans le bloc 1.
+    tags: [swift, réseau]
+
+  - id: grphdr
+    term: GrpHdr
+    full_name: Group Header
+    definition: "Bloc XML récurrent en tête des messages pain / pacs : ID message, date, nombre de transactions."
+    tags: [mx, xml]
+
+  - id: head
+    term: head
+    definition: Préfixe ISO 20022 du message Business Application Header (head.001.001.0x).
+    see_also: [bah, apphdr]
+    tags: [mx, iso_20022]
+
+  - id: hvps_plus
+    term: HVPS+
+    full_name: High Value Payment System Plus
+    definition: Usage Guidelines pour les systèmes de paiement de grosse valeur, alignées avec CBPR+.
+    see_also: [cbpr_plus, ug]
+    tags: [swift, iso_20022]
+
+  - id: iban
+    term: IBAN
+    full_name: International Bank Account Number
+    definition: Identifiant de compte bancaire international (ex. BE68…).
+    tags: [identification, paiement]
+
+  - id: interact
+    term: InterAct
+    definition: Service SWIFTNet de messagerie temps réel (store-and-forward ou real-time) pour les messages MX.
+    see_also: [swiftnet, fileact]
+    tags: [swift, transport]
+
+  - id: iso_15022
+    term: ISO 15022
+    definition: Norme internationale des messages financiers texte structurés par tags — base des MT.
+    see_also: [mt]
+    tags: [norme]
+
+  - id: iso_20022
+    term: ISO 20022
+    definition: Norme internationale de messagerie financière (modèle sémantique + syntaxe XML) — base des MX.
+    see_also: [mx]
+    tags: [norme]
+
+  - id: itb
+    term: ITB
+    full_name: Integration Testbed
+    definition: Environnement de test SWIFT pour valider la connectivité et les messages avant la production.
+    see_also: [alliance_access]
+    tags: [swift, test]
+
+  - id: lt
+    term: LT
+    full_name: Logical Terminal
+    definition: Adresse logique SWIFT (souvent BIC + suffixe) identifiant un point de connexion sur le réseau.
+    see_also: [bic]
+    tags: [réseau]
+
+  - id: mac
+    term: MAC
+    full_name: Message Authentication Code
+    definition: Code d'authentification dans le bloc 5 MT, garantissant l'intégrité et l'origine du message.
+    see_also: [chk]
+    tags: [mt, sécurité]
+
+  - id: mt
+    term: MT
+    full_name: Message Type
+    definition: Format texte ISO 15022 identifié par un code à 3 chiffres (ex. MT103, MT202).
+    see_also: [iso_15022, mx]
+    tags: [mt, format]
+
+  - id: mur
+    term: MUR
+    full_name: Message User Reference
+    definition: "Référence utilisateur portée par le tag {108:} du bloc 3."
+    tags: [mt]
+
+  - id: mx
+    term: MX
+    definition: Format XML ISO 20022 transporté sur SWIFTNet (InterAct / FileAct), identifié par un nom à 4 parties (ex. pacs.008.001.08).
+    see_also: [iso_20022, mt]
+    tags: [mx, format]
+
+  - id: mystandards
+    term: MyStandards
+    definition: Plateforme SWIFT collaborative — standards de base, Usage Guidelines (CBPR+), schémas XSD, tables de traduction MT↔MX.
+    see_also: [cbpr_plus, ug]
+    tags: [swift, outil]
+
+  - id: our
+    term: OUR
+    definition: "Code frais MT :71A: — tous les frais sont à la charge du donneur d'ordre."
+    see_also: [sha, ben]
+    tags: [mt, frais]
+
+  - id: pacs
+    term: pacs
+    full_name: Payments Clearing and Settlement
+    definition: "Famille MX pour les échanges interbancaires : pacs.008 (virement client), pacs.009 (virement FI), pacs.002 (statut)."
+    see_also: [pain, camt]
+    tags: [mx, iso_20022]
+
+  - id: pain
+    term: pain
+    full_name: Payment Initiation
+    definition: "Famille MX pour les instructions client → banque : pain.001 (initiation virement), pain.008 (prélèvement)."
+    see_also: [pacs]
+    tags: [mx, iso_20022]
+
+  - id: pki
+    term: PKI
+    full_name: Public Key Infrastructure
+    definition: Infrastructure de certificats utilisée pour sécuriser l'accès au réseau SWIFT.
+    tags: [sécurité, swift]
+
+  - id: qualifiant
+    term: Qualifiant
+    definition: "Sous-code d'un champ générique ISO 15022 précisant le sens des données. Syntaxe ::QUAL//données (ex. ::SETT//20240617)."
+    see_also: [tag]
+    tags: [mt, syntaxe]
+
+  - id: rma
+    term: RMA
+    full_name: Relationship Management Application
+    definition: Mécanisme SWIFT de gestion des relations et autorisations entre correspondants.
+    tags: [swift, sécurité]
+
+  - id: sepa
+    term: SEPA
+    full_name: Single Euro Payments Area
+    definition: "Espace unique de paiement en euros ; code service {113:SEPA} possible en bloc 3."
+    tags: [paiement, europe]
+
+  - id: sha
+    term: SHA
+    full_name: Shared
+    definition: "Code frais MT :71A: — frais partagés entre donneur d'ordre et bénéficiaire."
+    see_also: [our, ben]
+    tags: [mt, frais]
+
+  - id: swift
+    term: SWIFT
+    full_name: Society for Worldwide Interbank Financial Telecommunication
+    definition: Coopérative gérant le réseau de messagerie interbancaire mondial.
+    tags: [organisation]
+
+  - id: swiftnet
+    term: SWIFTNet
+    definition: Infrastructure IP sécurisée de transport des messages SWIFT (FIN, InterAct, FileAct).
+    see_also: [fin, interact, fileact]
+    tags: [swift, réseau]
+
+  - id: tag
+    term: Tag
+    definition: "Identifiant d'un champ MT (ex. :20:, :32A:) ou d'un service bloc 3 (ex. {108:})."
+    see_also: [qualifiant]
+    tags: [mt, syntaxe]
+
+  - id: ug
+    term: UG
+    full_name: Usage Guideline
+    definition: Règles d'implémentation d'un message ISO 20022 dans un contexte métier précis (CBPR+, profil banque).
+    see_also: [cbpr_plus, mystandards]
+    tags: [iso_20022, swift]
+
+  - id: urgt
+    term: URGT
+    full_name: Urgent
+    definition: "Code de service bancaire indiquant un traitement prioritaire ({113:URGT})."
+    tags: [mt, réseau]
+
+  - id: user_handbook
+    term: User Handbook
+    definition: Manuel SWIFT décrivant format et règles de validation de tous les messages MT et MX.
+    tags: [swift, documentation]
+
+  - id: xsd
+    term: XSD
+    full_name: XML Schema Definition
+    definition: Schéma XML officiel définissant la structure et les contraintes d'un message MX ; téléchargeable sur iso20022.org.
+    see_also: [iso_20022, mx]
+    tags: [mx, xml]
