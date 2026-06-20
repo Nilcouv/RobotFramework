@@ -1,0 +1,73 @@
+# Session: SWIFT XML test design from scratch
+# See .cursor/skills/start-session/SKILL.md
+
+meta:
+  id: 260620-swift_xml_test_design
+  title: Swift XML — test design and generator
+  created: "2026-06-20"
+  updated: "2026-06-20"
+  status: active
+
+goal: |
+  Start from scratch to design, with the user, a SWIFT XML (MX) test strategy:
+  smoke suites (presence/naming, format/content), valid/invalid data generator,
+  ISO 20022 (XSD) compliance, then CBPR+. Create or refactor scripts, Robot suites,
+  and optionally a custom RF library — step by step, without assuming existing code.
+
+context:
+  domain: tests/Swift
+  branch: ""
+  related_docs:
+    - Doc/swift/ISO20022 - MX format.md
+    - AGENT.md
+    - tests/Swift/schemas/pacs.008.001.14.xsd
+
+decisions:
+  - date: "2026-06-20"
+    note: |
+      Restart test design from scratch; existing code (message_builder,
+      swift_*_tests.robot) is reference only — will be reworked with the user.
+  - date: "2026-06-20"
+    note: |
+      Target architecture — separate Robot suites:
+      (0) test data generation, (1) presence + naming, (2) XML format + business content,
+      (3) ISO 20022 XSD compliance, (4) CBPR+ compliance (later).
+  - date: "2026-06-20"
+    note: |
+      Levels 1–2 = smoke; level 3 = content/functional validation (not pure smoke).
+      Levels 4–5 = schema / network rules compliance.
+  - date: "2026-06-20"
+    note: |
+      Todo added — document the 5 XML test levels in Doc/ (pending user validation).
+
+progress:
+  done:
+    - Clarify smoke vs compliance vocabulary and validate step-by-step plan
+    - Explain pacs.008 XSD reading (initial session)
+    - Create session manifest
+  in_progress:
+    - Understand XSD schema reading (pacs.008) — follow-up with user
+  next:
+    - Document 5 XML test levels in Doc/ (with user validation)
+    - Step 0 — Design XML generator (valid spec / invalid mutations) with user
+    - Step 1 — Smoke suite file presence + naming (2 test cases)
+    - Step 2 — Smoke suite XML format + business content (multiple cases)
+    - Step 3 — ISO 20022 / XSD compliance suite (multiple cases)
+    - Step 4 — CBPR+ compliance suite (blocked MyStandards / rules — later)
+    - Assess custom RF library vs Process + Python scripts
+
+files:
+  touched:
+    - sessions/manifests/260620-swift_xml_test_design.yaml
+
+notes: |
+  - CBPR+ out of immediate local scope (swift.com / MyStandards access).
+  - Generator = logical prerequisite before compliance suites (valid/invalid data).
+  - No time estimates — one step at a time on user request.
+  - Do not modify existing code without co-design: tests/Swift/scripts/, swift_*_tests.robot.
+
+resume_prompt: |
+  Read sessions/manifests/260620-swift_xml_test_design.yaml and progress.next.
+  Confirm with the user where they stopped. Do not implement without co-design.
+  If user says "step 0", start generator design (requirements, inputs/outputs, naming).
+  If "step 1", design presence/naming suite only. Always one step at a time.

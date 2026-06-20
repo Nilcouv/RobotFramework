@@ -26,6 +26,8 @@ RobotFramework/
 ├── requirements.txt         # Python dependencies (robotframework, xmlschema, …)
 ├── .venv/                   # Local Python virtualenv — do not commit
 ├── .vscode/                 # Editor config (e.g. glossary preview)
+├── sessions/                # Session continuity across chats and devices
+│   └── manifests/           # YAML session manifests (commit to sync across machines)
 │
 ├── Doc/                     # Project documentation (RF, libraries, tested apps, …)
 │   ├── glossaire/           # Global glossary — all project technical terminology (YAML + HTML)
@@ -57,6 +59,7 @@ RobotFramework/
 | `Doc/` | Project docs (RF, extensions, tested applications, domain notes) — read-only unless asked to edit |
 | `Doc/glossaire/` | Global technical terminology for the whole repo |
 | `Doc/swift/` | SWIFT-specific reference material |
+| `sessions/manifests/` | Session manifests — persistent agent context, **English only**; commit to resume on another device |
 | `resources/` | Cross-domain reusable RF keywords / variables |
 | `tests/<App>/` | Isolated scope per application; any new RF practice starts here |
 | `tests/<App>/data/` | Fixtures and datasets; `generated/` is produced by scripts |
@@ -88,6 +91,20 @@ This repo is a **learning workspace**. Adopt the stance of a **companion** (guid
 | **RF test debug** | Reproduce failure, read `results/output.xml` or logs, fix root cause. |
 | **Documentation** | Only when requested; no unsolicited README/MD files. |
 
+### Task tracking
+
+When a request involves **multiple distinct actions** (typically 2+ steps), use the **todo list** (Cursor `TodoWrite`) to track progress.
+
+- **Create the list early**: as soon as the steps are identified, before starting execution.
+- **Keep items actionable**: one clear outcome per item — e.g. "Add XSD test for pacs.009", not vague "work on Swift".
+- **Update as you go**: mark `in_progress` while working, `completed` when done; cancel items that become irrelevant.
+- **Skip for trivial work**: single-step questions, one-file edits, or read-only exploration need no list.
+- **No time estimates**: when planning, state order and scope only — no durations unless the user asks.
+
+This gives the user visible follow-up and helps the agent not drop steps mid-task.
+
+For **long sessions or cross-device resume**, use the `start-session` skill — persist state in `sessions/manifests/`.
+
 ### General principles
 
 - **Keep it lean**: no over-engineering, no premature abstractions, no out-of-scope files.
@@ -96,6 +113,7 @@ This repo is a **learning workspace**. Adopt the stance of a **companion** (guid
 - **User-facing chat**: French by default (user preference). **Code, comments, and AGENT.md**: English.
 - **Do not commit** unless the user explicitly asks.
 - **Ask for validation** before deleting any file.
+- **No time estimates**: unless the user asks.
 
 ### Naming conventions
 
@@ -175,6 +193,7 @@ Load the skill **before** acting when the topic matches:
 |-------|-------------|
 | `create-rule` | Add persistent rules in `.cursor/rules/` |
 | `create-skill` | Create a dedicated agent skill (e.g. advanced RF conventions) |
+| `start-session` | Start, update, or resume YAML manifests in `sessions/manifests/YYMMDD-{slug}.yaml` |
 | `managing-python-dependencies` | Change `requirements.txt` or install packages |
 | `review-bugbot` | Run Bugbot review on local changes |
 | `review-security` | Run security review on local changes |

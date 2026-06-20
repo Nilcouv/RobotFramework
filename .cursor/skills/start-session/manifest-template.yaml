@@ -1,0 +1,36 @@
+# Session manifest template — copy to sessions/manifests/YYMMDD-{slug}.yaml
+# English only. See .cursor/skills/start-session/SKILL.md for usage.
+
+meta:
+  id: ""                    # YYMMDD-{slug} snake_case — e.g. 260620-swift_xsd_validation
+  title: ""                 # short human-readable title
+  created: ""               # YYYY-MM-DD
+  updated: ""               # YYYY-MM-DD — bump on every edit
+  status: active            # active | paused | done
+
+goal: |
+  What this session aims to achieve (one paragraph).
+
+context:
+  domain: ""                # e.g. tests/Swift
+  branch: ""                # git branch if relevant
+  related_docs: []          # repo-relative paths, e.g. Doc/swift/ISO20022 - MX format.md
+
+decisions:
+  # Append-only. Example:
+  # - date: YYYY-MM-DD
+  #   note: decision and rationale
+
+progress:
+  done: []                  # completed outcomes
+  in_progress: []           # current focus (keep short)
+  next: []                  # ordered backlog
+
+files:
+  touched: []               # repo-relative paths modified in this session
+
+notes: |
+  Blockers, open questions, learning points. No credentials.
+
+resume_prompt: |
+  Instructions for the next agent session: what to read, run, and do first.
