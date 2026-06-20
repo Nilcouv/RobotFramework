@@ -1,0 +1,14 @@
+{
+    "recommendations": [
+        "dotjoshjohnson.xml",
+        "redhat.vscode-yaml",
+        "anysphere.remote-wsl",
+        "ms-python.python",
+        "ms-python.debugpy",
+        "anysphere.cursorpyright",
+        "esbenp.prettier-vscode",
+        "davidanson.vscode-markdownlint",
+        "yzhang.markdown-all-in-one",
+        "bierner.markdown-mermaid"
+    ]
+}
